@@ -23,8 +23,8 @@ HF_REPO_ID = "sulieman25/rooftop-solar-pv"  # replace with your HF model repo ID
 MODEL_OPTIONS = {
     "DeepLabV3+ (ResNet-50)": ("DeepLabV3+", CHECKPOINTS_DIR / "D2_deeplab_adamw_3e4_cos_best.pth"),
     "SegFormer (MiT-B2)": ("SegFormer", CHECKPOINTS_DIR / "S2_segformer_adamw_6e5_cos_best.pth"),
-    "DeepLabV3+ (ResNet-50)-FULL":("DeepLabV3+(FULL)",CHECKPOINTS_DIR / "D2_deeplab_adamw_3e4_cos_best(FULL)"),
-    "SegFormer (MiT-B2)-FULL": ("SegFormer(FULL)", CHECKPOINTS_DIR / "S2_segformer_adamw_6e5_cos_best(FULL)"),
+    "DeepLabV3+ (ResNet-50)-FULL":("DeepLabV3+(FULL)",CHECKPOINTS_DIR / "D2_deeplab_adamw_3e4_cos_best(FULL).pth"),
+    "SegFormer (MiT-B2)-FULL": ("SegFormer(FULL)", CHECKPOINTS_DIR / "S2_segformer_adamw_6e5_cos_best(FULL).pth"),
 }
 
 
