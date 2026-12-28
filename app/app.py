@@ -177,7 +177,7 @@ def render_single_image(r, has_gsd):
     if r["needs_review"]:
         st.warning("Human review recommended: elevated uncertainty detected.")
     elif r["solar_pixels"] == 0:
-     st.info("No panels detected. This can be a miss, especially on imagery unlike the training data.")
+     st.info("No panels detected. This can be a miss.")
     else:
      st.success("Low uncertainty prediction.")
 
