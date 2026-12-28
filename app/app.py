@@ -29,6 +29,7 @@ MODEL_OPTIONS = {
 
 
 
+
 def ensure_weights(local_path: Path) -> Path:
     if local_path.exists():
         return local_path
@@ -175,11 +176,10 @@ def render_single_image(r, has_gsd):
 
     if r["needs_review"]:
         st.warning("Human review recommended: elevated uncertainty detected.")
+    elif r["solar_pixels"] == 0:
+     st.info("No panels detected. This can be a miss, especially on imagery unlike the training data.")
     else:
-        st.success("High confidence prediction.")
-
-    if not has_gsd:
-        st.info("GSD is unknown — select a GSD source in the sidebar to compute m² and kWp.")
+     st.success("Low uncertainty prediction.")
 
 
 # --- Sidebar Controls ---
