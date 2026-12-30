@@ -25,6 +25,8 @@ MODEL_OPTIONS = {
     "SegFormer (MiT-B2)": ("SegFormer", CHECKPOINTS_DIR / "S2_segformer_adamw_6e5_cos_best.pth"),
     "DeepLabV3+ (ResNet-50)-FULL": ("DeepLabV3+", CHECKPOINTS_DIR / "D2_deeplab_adamw_3e4_cos_best(FULL).pth"),
     "SegFormer (MiT-B2)-FULL": ("SegFormer", CHECKPOINTS_DIR / "S2_segformer_adamw_6e5_cos_best(FULL).pth"),
+    "DeepLabV3+ (ResNet-50)-Balanced": ("DeepLabV3+", CHECKPOINTS_DIR / "D2_deeplab_adamw_3e4_cos_best(Balanced).pth"),
+    "SegFormer (MiT-B2)-Balanced": ("SegFormer", CHECKPOINTS_DIR / "S3_segformer_adamw_2e4_cos_bs32_best(Balanced).pth"),
 }
 
 
