@@ -7,21 +7,25 @@ from PIL import Image
 
 DEVICE = torch.device("cpu")  # Safe for laptop & free hosting
 
+
 def load_model(arch: str, weights_path: str):
     if arch == "DeepLabV3+":
         model = smp.DeepLabV3Plus(encoder_name="resnet50", encoder_weights=None, in_channels=3, classes=1)
-    else:
+    elif arch == "SegFormer":
         model = smp.Segformer(encoder_name="mit_b2", encoder_weights=None, in_channels=3, classes=1)
-    
-    state = torch.load(weights_path, map_location=DEVICE)
+    else:
+        raise ValueError(f"Unsupported model architecture: {arch!r}")
+
+    state = torch.load(weights_path, map_location=DEVICE, weights_only=True)
     model.load_state_dict(state)
     model.eval()
     return model
 
+
 def predict_image(model, pil_img: Image.Image, gsd_native: float, threshold: float = 0.5):
     orig_w, orig_h = pil_img.size
     img_np = np.array(pil_img.convert("RGB"))
-    
+
     # 1. Preprocess (384x384 + ImageNet norm)
     resized = cv2.resize(img_np, (384, 384))
     x = resized.astype(np.float32) / 255.0
